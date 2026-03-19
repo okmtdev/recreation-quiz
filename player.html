@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>プレイヤー | レクリエーションクイズ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container" id="app">
+
+    <!-- Registration Screen -->
+    <div class="screen active" id="screen-register">
+      <h2 class="title" style="font-size:1.6rem;">プレイヤー登録</h2>
+      <p class="subtitle">写真とユーザー名を登録してね</p>
+      <div class="form-group">
+        <div class="photo-upload" id="photoUpload">
+          <img id="photoPreview" src="" alt="" style="display:none;">
+          <div class="placeholder" id="photoPlaceholder">タップして<br>写真を選択</div>
+          <input type="file" accept="image/*" id="photoInput" capture="user">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="username">ユーザー名</label>
+        <input type="text" id="username" placeholder="名前を入力" maxlength="10">
+      </div>
+      <button class="btn btn-primary btn-large" id="btnRegister" style="width:100%;">登録する</button>
+      <p id="registerError" style="color:#ff6b6b;font-size:0.85rem;margin-top:12px;"></p>
+    </div>
+
+    <!-- Waiting Room Screen -->
+    <div class="screen" id="screen-waiting">
+      <h2 style="font-size:1.2rem;margin-bottom:4px;">待機室</h2>
+      <p class="subtitle" style="margin-bottom:16px;">全員がスタートに傾けるとゲーム開始！</p>
+      <div class="players-grid" id="waitingPlayers"></div>
+      <div style="font-size:0.85rem;color:#888;">
+        画面をタップ: <span style="color:#667eea;">← 友人を待つ</span> / <span style="color:#ff6b6b;">スタート →</span>
+      </div>
+    </div>
+
+    <!-- Quiz Screen (player sees overlay) -->
+    <div class="screen" id="screen-quiz">
+      <p style="color:#888;font-size:1rem;">クイズ進行中...</p>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen" id="screen-results">
+      <h2 class="title" style="font-size:1.6rem;">結果発表</h2>
+      <div class="ranking-list" id="playerRanking"></div>
+      <a href="index.html" class="btn btn-secondary btn-small mt-24">トップに戻る</a>
+    </div>
+  </div>
+
+  <!-- Tilt Control Overlay (waiting room) -->
+  <div class="tilt-area" id="tiltWaiting">
+    <div class="tilt-half tilt-left" id="tiltWaitLeft">
+      <div class="tilt-label">
+        <span class="tilt-icon">⏳</span>
+        <span class="tilt-text">友人を待つ</span>
+      </div>
+    </div>
+    <div class="tilt-half tilt-right" id="tiltWaitRight">
+      <div class="tilt-label">
+        <span class="tilt-icon">▶️</span>
+        <span class="tilt-text">スタート</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Overlay (during questions) -->
+  <div class="player-quiz-overlay" id="quizOverlay">
+    <div class="question-counter" id="playerQCounter"></div>
+    <div class="player-question-text" id="playerQText"></div>
+    <div class="player-choices">
+      <div class="choice-card choice-a">
+        <div class="direction-hint">← 左</div>
+        <div id="playerChoiceA"></div>
+      </div>
+      <div class="choice-card choice-b">
+        <div id="playerChoiceB"></div>
+        <div class="direction-hint">右 →</div>
+      </div>
+    </div>
+    <div class="player-countdown" id="playerCountdown"></div>
+    <div class="player-selected-msg" id="playerSelectedMsg"></div>
+    <div class="player-result-msg" id="playerResultMsg"></div>
+  </div>
+
+  <!-- Tilt Control Overlay (quiz) -->
+  <div class="tilt-area" id="tiltQuiz">
+    <div class="tilt-half tilt-left" id="tiltQuizLeft">
+      <div class="tilt-label">
+        <span class="tilt-icon" id="tiltQuizLeftIcon">A</span>
+        <span class="tilt-text" id="tiltQuizLeftText"></span>
+      </div>
+    </div>
+    <div class="tilt-half tilt-right" id="tiltQuizRight">
+      <div class="tilt-label">
+        <span class="tilt-icon" id="tiltQuizRightIcon">B</span>
+        <span class="tilt-text" id="tiltQuizRightText"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/comm.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

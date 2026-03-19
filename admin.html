@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>管理者 | レクリエーションクイズ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="scrollable">
+  <div class="container admin-container" id="app">
+
+    <!-- Lobby Screen -->
+    <div class="screen active" id="screen-lobby">
+      <div class="admin-header">管理者モード</div>
+      <h2 class="title" style="font-size:1.8rem;">レクリエーションクイズ</h2>
+      <div class="admin-status" id="lobbyStatus">プレイヤーの参加を待っています...</div>
+      <div class="admin-players-row" id="lobbyPlayers"></div>
+      <p style="color:#666;font-size:0.85rem;">全員が「スタート」に傾けるとゲーム開始</p>
+      <button class="btn btn-primary mt-24" id="btnForceStart" style="display:none;">強制スタート</button>
+      <button class="btn btn-secondary btn-small mt-16" id="btnReset">ゲームリセット</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="screen" id="screen-quiz">
+      <div class="admin-header">クイズ進行中</div>
+      <div class="admin-players-row" id="quizPlayers"></div>
+      <div class="admin-question-display" id="questionDisplay">
+        <div class="question-counter" id="qCounter"></div>
+        <div class="question-text" id="qText"></div>
+        <div class="choices-display">
+          <div class="choice-card choice-a">
+            <div class="direction-hint">← 左</div>
+            <div id="qChoiceA"></div>
+          </div>
+          <div class="choice-card choice-b">
+            <div id="qChoiceB"></div>
+            <div class="direction-hint">右 →</div>
+          </div>
+        </div>
+        <div class="countdown" id="qCountdown"></div>
+      </div>
+      <div id="answerReveal"></div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen" id="screen-results">
+      <h2 class="title" style="font-size:2rem;">結果発表</h2>
+      <p class="subtitle">おつかれさまでした！</p>
+      <div class="ranking-list" id="adminRanking"></div>
+      <button class="btn btn-secondary mt-24" id="btnNewGame">もう一度遊ぶ</button>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/comm.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
